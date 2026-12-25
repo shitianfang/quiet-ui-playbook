@@ -1,0 +1,189 @@
+/*
+ * Quiet UI Playbook — Semantic Token Architecture (Reference)
+ *
+ * Philosophy:
+ * 1. Separate raw palette scales from semantic UI roles.
+ * 2. Derive borders, hovers, and focus halos with color-mix() from a single --base,
+ *    so dark mode stays visually balanced automatically.
+ * 3. Default to neutral monochrome (Ink) so layout & hierarchy stand on their own;
+ *    optionally layer an oklch() accent via tones.css.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ── 1. Neutral Palette (Never use pure #000000 for body text) ── */
+  --white: #fafafa;
+  --black: #191919;
+  --gray-0: #ffffff;
+  --gray-10: #f8f8f8;
+  --gray-15: #f1f1f1;
+  --gray-20: #eaeaea;
+  --gray-25: #e0e0e0;
+  --gray-30: #d6d6d6;
+  --gray-40: #bfbfbf;
+  --gray-50: #a4a4a4;
+  --gray-60: #868686;
+  --gray-70: #676767;
+  --gray-80: #464646;
+  --gray-85: #353535;
+  --gray-90: #242424;
+
+  /* ── 2. Surface Roles (Subtle lightness steps replace heavy shadows) ── */
+  --color-bg-page: #fdfdfd;
+  --color-bg-sidebar: var(--gray-10);
+  --color-bg-raised: var(--gray-0);
+  --color-bg-overlay: var(--gray-0);
+  --color-bg-subtle: var(--gray-15);
+  --color-bg-strong: var(--gray-20);
+  --color-bg-inverse: var(--black);
+
+  /* ── 3. Text Roles (Hierarchy via lightness & weight, not random sizes) ── */
+  --color-text: var(--black);
+  --color-text-secondary: var(--gray-80);
+  --color-text-tertiary: var(--gray-70);
+  --color-text-placeholder: var(--gray-60);
+  --color-text-inverse: var(--color-bg-page);
+
+  /* ── 4. 5-Level Alpha Borders (Derived from --base for auto dark-mode parity) ── */
+  --base: var(--black);
+  --border-faint: color-mix(in srgb, var(--base) 5%, transparent);
+  --border-light: color-mix(in srgb, var(--base) 8%, transparent);
+  --border: color-mix(in srgb, var(--base) 12%, transparent);
+  --border-strong: color-mix(in srgb, var(--base) 20%, transparent);
+  --border-active: color-mix(in srgb, var(--base) 50%, transparent);
+
+  /* ── 5. Interactive & Accent Roles (Default: Monochrome Ink) ── */
+  --accent: var(--gray-90);
+  --accent-soft: var(--gray-15);
+  --accent-border: var(--gray-30);
+  --link: var(--accent);
+  --link-hover: var(--black);
+
+  --primary: var(--black);
+  --primary-hover: var(--gray-85);
+  --primary-pressed: var(--gray-80);
+  --primary-foreground: var(--white);
+
+  --control: var(--gray-15);
+  --control-hover: var(--gray-20);
+  --control-active: var(--gray-25);
+  --control-foreground: var(--color-text);
+  --hover: var(--gray-15);
+
+  --input-background: var(--color-bg-raised);
+  --switch-off: var(--gray-25);
+  --switch-thumb: var(--white);
+
+  --ring: var(--accent);
+  --focus-border: color-mix(in srgb, var(--primary) 55%, var(--border));
+  --focus-halo: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent);
+  --selection: color-mix(in srgb, var(--primary) 18%, transparent);
+
+  /* ── 6. Semantic Feedback Roles (Muted & readable, never neon) ── */
+  --destructive: #ad2943;
+  --destructive-hover: #922139;
+  --on-solid: var(--white);
+
+  --error: #a52842;
+  --error-soft: #fff0f2;
+  --success: #276346;
+  --success-soft: #eaf5ee;
+  --warning: #82551c;
+  --warning-soft: #fbf1df;
+  --info: #4b558a;
+  --info-soft: #eff1fa;
+
+  /* ── 7. Elevation (Reserved for floating surfaces only) ── */
+  --overlay: color-mix(in srgb, var(--black) 44%, transparent);
+  --shadow-overlay: color-mix(in srgb, var(--black) 12%, transparent);
+  --shadow-color: color-mix(in srgb, var(--black) 4%, transparent);
+  --shadow-sm: 0 1px 3px var(--shadow-color);
+  --shadow-menu: 0 12px 32px var(--shadow-overlay), 0 2px 8px var(--shadow-color);
+  --shadow-dialog: 0 24px 80px var(--shadow-overlay);
+
+  /* ── 8. Constrained Geometry & Typography Scales ── */
+  --control-radius: 8px;
+  --menu-item-radius: 8px;
+  --input-radius: 12px;
+  --card-radius: 12px;
+  --menu-radius: 12px;
+  --dialog-radius: 16px;
+  --radius-full: 999px;
+
+  --control-height: 40px;
+  --control-height-sm: 32px;
+  --input-height: 40px;
+
+  --text-control: 14px;
+  --text-body: 16px;
+  --text-title: 32px;
+
+  --page-inline: clamp(24px, 4vw, 48px);
+  --page-width: 1120px;
+
+  /* ── 9. Unified Motion Curves ── */
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-reveal: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-travel: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg-page: var(--black);
+  --color-bg-sidebar: #1f1f1f;
+  --color-bg-raised: var(--gray-90);
+  --color-bg-overlay: var(--gray-85);
+  --color-bg-subtle: var(--gray-90);
+  --color-bg-strong: var(--gray-85);
+  --color-bg-inverse: var(--white);
+
+  --color-text: var(--white);
+  --color-text-secondary: var(--gray-30);
+  --color-text-tertiary: var(--gray-40);
+  --color-text-placeholder: var(--gray-50);
+  --color-text-inverse: var(--black);
+
+  /* Flipping --base automatically adapts all 5 alpha border levels */
+  --base: var(--white);
+
+  --accent: var(--gray-15);
+  --accent-soft: var(--gray-85);
+  --accent-border: var(--gray-70);
+  --link-hover: var(--white);
+
+  --primary: var(--white);
+  --primary-hover: var(--gray-20);
+  --primary-pressed: var(--gray-30);
+  --primary-foreground: var(--black);
+
+  --control: color-mix(in srgb, var(--white) 10%, transparent);
+  --control-hover: color-mix(in srgb, var(--white) 16%, transparent);
+  --control-active: color-mix(in srgb, var(--white) 22%, transparent);
+  --hover: var(--gray-85);
+
+  --input-background: var(--black);
+  --switch-off: var(--gray-60);
+  --switch-thumb: var(--black);
+
+  --error: #ffacb9;
+  --error-soft: #3d252e;
+  --success: #96d6b0;
+  --success-soft: #23372d;
+  --warning: #e8c38e;
+  --warning-soft: #3a3023;
+  --info: #b9c4f5;
+  --info-soft: #282d42;
+
+  --overlay: color-mix(in srgb, var(--black) 72%, transparent);
+  --shadow-overlay: rgb(0 0 0 / 0.35);
+  --shadow-color: rgb(0 0 0 / 0.18);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-inline: 16px;
+    --text-title: 28px;
+  }
+}

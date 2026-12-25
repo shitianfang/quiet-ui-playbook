@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiet UI Playbook — Style Guide 照妖镜演示</title>
+    <link rel="stylesheet" href="../tokens/theme.css" />
+    <link rel="stylesheet" href="../tokens/tones.css" />
+    <link rel="stylesheet" href="../tokens/base.css" />
+    <style>
+      .shell {
+        max-width: var(--page-width);
+        margin: 0 auto;
+        padding: 40px var(--page-inline) 96px;
+        display: grid;
+        gap: 48px;
+      }
+
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar h1 {
+        font-size: var(--text-title);
+        font-weight: 500;
+        line-height: 1.15;
+      }
+
+      .topbar p {
+        margin-top: 6px;
+        color: var(--color-text-tertiary);
+        font-size: var(--text-control);
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .tone-group {
+        display: inline-flex;
+        padding: 4px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-full);
+        background: var(--color-bg-raised);
+        gap: 2px;
+      }
+
+      .tone-pill {
+        height: 28px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: var(--radius-full);
+        background: transparent;
+        color: var(--color-text-tertiary);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .tone-pill[aria-pressed='true'] {
+        background: var(--color-bg-strong);
+        color: var(--color-text);
+      }
+
+      .section {
+        display: grid;
+        gap: 16px;
+      }
+
+      .section-head {
+        display: grid;
+        gap: 4px;
+      }
+
+      .section-head h2 {
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      .section-head p {
+        font-size: var(--text-control);
+        color: var(--color-text-tertiary);
+      }
+
+      .panel {
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: var(--card-radius);
+        background: var(--color-bg-raised);
+        display: grid;
+        gap: 20px;
+      }
+
+      .border-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+      }
+
+      .border-sample {
+        padding: 16px;
+        border-radius: var(--card-radius);
+        background: var(--color-bg-page);
+        display: grid;
+        gap: 4px;
+      }
+
+      .border-sample code {
+        font-size: 12px;
+        color: var(--color-text);
+      }
+
+      .border-sample span {
+        font-size: 12px;
+        color: var(--color-text-tertiary);
+      }
+
+      .matrix {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--text-control);
+      }
+
+      .matrix th {
+        text-align: left;
+        font-weight: 500;
+        color: var(--color-text-tertiary);
+        padding: 0 12px 12px 0;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .matrix td {
+        padding: 14px 12px 14px 0;
+        border-bottom: 1px solid var(--border-faint);
+        vertical-align: middle;
+      }
+
+      .matrix tr:last-child td {
+        border-bottom: 0;
+      }
+
+      /* Forced pseudo-states for visual auditing */
+      .force-hover.button-primary {
+        background: var(--primary-hover);
+      }
+      .force-active.button-primary {
+        background: var(--primary-pressed);
+      }
+      .force-hover.button-secondary {
+        background: color-mix(in srgb, var(--accent-soft), var(--accent) 8%);
+      }
+      .force-hover.button-outline {
+        background: var(--control-hover);
+      }
+      .force-active.button-outline {
+        background: var(--control-active);
+      }
+      .force-hover.button-ghost {
+        background: var(--hover);
+        color: var(--color-text);
+      }
+      .force-focus {
+        outline: 2px solid var(--ring);
+        outline-offset: 3px;
+      }
+
+      .input-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      .field label {
+        font-size: var(--text-control);
+        font-weight: 500;
+        color: var(--color-text-secondary);
+      }
+
+      .input.force-hover {
+        border-color: var(--border-strong);
+      }
+
+      .input.force-focus {
+        border-color: var(--focus-border);
+        box-shadow: var(--focus-halo);
+        outline: none;
+      }
+
+      .compare-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .compare-label {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--color-text-tertiary);
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      /* Deliberate anti-pattern demo (inline-scoped only for comparison) */
+      .slop-card {
+        padding: 20px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        color: #ffffff;
+        box-shadow: 0 20px 35px -5px rgba(99, 102, 241, 0.45);
+        display: grid;
+        gap: 12px;
+      }
+
+      .slop-inner {
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+
+      .slop-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .slop-btn-1 {
+        padding: 9px 15px;
+        border-radius: 10px;
+        border: 0;
+        background: #ec4899;
+        color: #fff;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .slop-btn-2 {
+        padding: 9px 15px;
+        border-radius: 6px;
+        border: 0;
+        background: #22c55e;
+        color: #fff;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .quiet-card {
+        padding: 24px;
+        border-radius: var(--card-radius);
+        border: 1px solid var(--border);
+        background: var(--color-bg-raised);
+        display: grid;
+        gap: 16px;
+      }
+
+      .quiet-card h3 {
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .quiet-card p {
+        font-size: var(--text-control);
+        color: var(--color-text-secondary);
+      }
+
+      .quiet-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell" id="app" data-tone="ink">
+      <header class="topbar">
+        <div>
+          <h1>Quiet UI Style Guide</h1>
+          <p>照妖镜演示：把所有基础 Token、5 档透明边框、oklch 算色与强制伪类态摆在同一画布上检查一致性。</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="tone-group" role="group" aria-label="OKLCH Tone">
+            <button class="tone-pill" data-set-tone="ink" aria-pressed="true">Ink</button>
+            <button class="tone-pill" data-set-tone="cobalt" aria-pressed="false">Cobalt</button>
+            <button class="tone-pill" data-set-tone="sage" aria-pressed="false">Sage</button>
+            <button class="tone-pill" data-set-tone="amber" aria-pressed="false">Amber</button>
+            <button class="tone-pill" data-set-tone="rose" aria-pressed="false">Rose</button>
+          </div>
+          <button class="button button-outline button-sm" id="theme-toggle" type="button">
+            切换暗黑模式
+          </button>
+        </div>
+      </header>
+
+      <!-- 1. 5-Level Alpha Borders -->
+      <section class="section">
+        <div class="section-head">
+          <h2>1. 5 档透明边框（color-mix 自动适配亮暗模式）</h2>
+          <p>所有边框均由单个 --base 混合透明度推导，切暗黑模式时视觉层次自动保持平衡。</p>
+        </div>
+        <div class="panel">
+          <div class="border-grid">
+            <div class="border-sample" style="border: 1px solid var(--border-faint)">
+              <code>--border-faint (5%)</code>
+              <span>极轻表格行分隔</span>
+            </div>
+            <div class="border-sample" style="border: 1px solid var(--border-light)">
+              <code>--border-light (8%)</code>
+              <span>次级容器 / 表头</span>
+            </div>
+            <div class="border-sample" style="border: 1px solid var(--border)">
+              <code>--border (12%)</code>
+              <span>常规卡片与输入框</span>
+            </div>
+            <div class="border-sample" style="border: 1px solid var(--border-strong)">
+              <code>--border-strong (20%)</code>
+              <span>控件 Hover 态</span>
+            </div>
+            <div class="border-sample" style="border: 1px solid var(--border-active)">
+              <code>--border-active (50%)</code>
+              <span>复选框 / 激活项</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Forced State Matrix -->
+      <section class="section">
+        <div class="section-head">
+          <h2>2. 强制伪类状态矩阵（别只看静态默认图）</h2>
+          <p>把 Default / Hover / Active / Focus / Disabled 摊开对照，确保每个零件像同一个模具压出来的。</p>
+        </div>
+        <div class="panel" style="overflow-x: auto">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>变体</th>
+                <th>Default</th>
+                <th>Hover</th>
+                <th>Active</th>
+                <th>Focus</th>
+                <th>Disabled</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Primary</td>
+                <td><button class="button button-primary button-sm">确认提交</button></td>
+                <td><button class="button button-primary button-sm force-hover">确认提交</button></td>
+                <td><button class="button button-primary button-sm force-active">确认提交</button></td>
+                <td><button class="button button-primary button-sm force-focus">确认提交</button></td>
+                <td><button class="button button-primary button-sm" disabled>确认提交</button></td>
+              </tr>
+              <tr>
+                <td>Secondary</td>
+                <td><button class="button button-secondary button-sm">查看详情</button></td>
+                <td><button class="button button-secondary button-sm force-hover">查看详情</button></td>
+                <td><button class="button button-secondary button-sm">查看详情</button></td>
+                <td><button class="button button-secondary button-sm force-focus">查看详情</button></td>
+                <td><button class="button button-secondary button-sm" disabled>查看详情</button></td>
+              </tr>
+              <tr>
+                <td>Outline</td>
+                <td><button class="button button-outline button-sm">取消</button></td>
+                <td><button class="button button-outline button-sm force-hover">取消</button></td>
+                <td><button class="button button-outline button-sm force-active">取消</button></td>
+                <td><button class="button button-outline button-sm force-focus">取消</button></td>
+                <td><button class="button button-outline button-sm" disabled>取消</button></td>
+              </tr>
+              <tr>
+                <td>Ghost</td>
+                <td><button class="button button-ghost button-sm">跳过</button></td>
+                <td><button class="button button-ghost button-sm force-hover">跳过</button></td>
+                <td><button class="button button-ghost button-sm">跳过</button></td>
+                <td><button class="button button-ghost button-sm force-focus">跳过</button></td>
+                <td><button class="button button-ghost button-sm" disabled>跳过</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Inputs -->
+      <section class="section">
+        <div class="section-head">
+          <h2>3. 输入框全状态对照</h2>
+          <p>统一 40px 高度与 12px 圆角，错误态与聚焦态使用柔和光环而非刺眼粗框。</p>
+        </div>
+        <div class="panel">
+          <div class="input-grid">
+            <div class="field">
+              <label>Default</label>
+              <input class="input" placeholder="输入项目名称…" />
+            </div>
+            <div class="field">
+              <label>Hover</label>
+              <input class="input force-hover" value="quiet-ui-playbook" />
+            </div>
+            <div class="field">
+              <label>Focus</label>
+              <input class="input force-focus" value="quiet-ui-playbook" />
+            </div>
+            <div class="field">
+              <label>Invalid</label>
+              <input class="input" aria-invalid="true" value="invalid name!" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Before vs After -->
+      <section class="section">
+        <div class="section-head">
+          <h2>4. 对比：典型「AI 味堆砌」 vs 「克制系统」</h2>
+          <p>决定高级感的不是加了什么特效，而是删掉了多余渐变、重阴影和互相打架的主按钮。</p>
+        </div>
+        <div class="compare-grid">
+          <div>
+            <span class="compare-label">❌ 常见 Vibe Coding 失控产物（渐变 + 重阴影 + 卡片套卡片 + 双主按钮）</span>
+            <div class="slop-card">
+              <div style="font-weight: 700; font-size: 18px">🚀 升级到 Pro 计划 ✨</div>
+              <div class="slop-inner" style="font-size: 14px">
+                解锁无限次 AI 对话、团队协作空间和高级导出功能！
+              </div>
+              <div class="slop-actions">
+                <button class="slop-btn-1" type="button">🔥 立即升级</button>
+                <button class="slop-btn-2" type="button">💡 了解更多</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="compare-label">✅ 克制系统（90% 灰阶留白 + 12% 透明边框 + 单一焦点主按钮）</span>
+            <div class="quiet-card">
+              <div>
+                <h3>升级到 Pro 计划</h3>
+                <p style="margin-top: 6px">解锁无限次对话、团队协作空间与完整导出能力。</p>
+              </div>
+              <div class="quiet-actions">
+                <button class="button button-primary button-sm" type="button">立即升级</button>
+                <button class="button button-ghost button-sm" type="button">了解更多</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const app = document.getElementById('app');
+      const themeBtn = document.getElementById('theme-toggle');
+
+      // Distinguish pointer vs keyboard focus
+      window.addEventListener('pointerdown', () => (root.dataset.focusInput = 'pointer'), true);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') delete root.dataset.focusInput;
+      }, true);
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.dataset.theme === 'dark';
+        if (isDark) {
+          delete root.dataset.theme;
+          themeBtn.textContent = '切换暗黑模式';
+        } else {
+          root.dataset.theme = 'dark';
+          themeBtn.textContent = '切换亮色模式';
+        }
+      });
+
+      document.querySelectorAll('[data-set-tone]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          app.dataset.tone = btn.dataset.setTone;
+          document.querySelectorAll('[data-set-tone]').forEach((el) => {
+            el.setAttribute('aria-pressed', String(el === btn));
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

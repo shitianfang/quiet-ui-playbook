@@ -1,0 +1,74 @@
+/*
+ * Quiet UI Playbook — Perceptually Uniform Accent Derivation (OKLCH)
+ *
+ * Philosophy:
+ * Instead of hand-picking 10 hex codes per brand color (which breaks contrast
+ * across hues and dark mode), define ONLY 3 parameters:
+ *   --tone-l (lightness), --tone-c (chroma), --tone-h (hue)
+ * Everything else (accent, soft tint, border, hover, focus halo) is derived by
+ * one mathematical formula in OKLCH space.
+ */
+
+[data-tone='cobalt'] {
+  --tone-l: 0.54;
+  --tone-c: 0.14;
+  --tone-h: 255;
+}
+
+[data-tone='sage'] {
+  --tone-l: 0.56;
+  --tone-c: 0.11;
+  --tone-h: 152;
+}
+
+[data-tone='amber'] {
+  --tone-l: 0.62;
+  --tone-c: 0.13;
+  --tone-h: 62;
+}
+
+[data-tone='rose'] {
+  --tone-l: 0.58;
+  --tone-c: 0.15;
+  --tone-h: 12;
+}
+
+[data-tone='iris'] {
+  --tone-l: 0.55;
+  --tone-c: 0.14;
+  --tone-h: 292;
+}
+
+/* Formula for any chromatic tone (Light Mode) */
+[data-tone]:not([data-tone='ink']) {
+  --accent: oklch(0.45 calc(var(--tone-c) * 0.95) var(--tone-h));
+  --accent-soft: oklch(0.95 calc(var(--tone-c) * 0.22) var(--tone-h));
+  --accent-border: oklch(0.86 calc(var(--tone-c) * 0.45) var(--tone-h));
+  --link: var(--accent);
+  --link-hover: oklch(0.35 calc(var(--tone-c) * 0.9) var(--tone-h));
+  --ring: var(--accent);
+
+  --primary: oklch(var(--tone-l) var(--tone-c) var(--tone-h));
+  --primary-hover: oklch(calc(var(--tone-l) - 0.06) var(--tone-c) var(--tone-h));
+  --primary-pressed: oklch(calc(var(--tone-l) - 0.11) var(--tone-c) var(--tone-h));
+  --primary-foreground: var(--white);
+
+  --focus-border: color-mix(in srgb, var(--primary) 55%, var(--border));
+  --focus-halo: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+  --selection: oklch(0.9 calc(var(--tone-c) * 0.35) var(--tone-h));
+}
+
+/* Formula for any chromatic tone (Dark Mode) */
+:root[data-theme='dark'] [data-tone]:not([data-tone='ink']) {
+  --accent: oklch(0.82 calc(var(--tone-c) * 0.85) var(--tone-h));
+  --accent-soft: oklch(0.30 calc(var(--tone-c) * 0.42) var(--tone-h));
+  --accent-border: oklch(0.42 calc(var(--tone-c) * 0.58) var(--tone-h));
+  --link-hover: oklch(0.90 calc(var(--tone-c) * 0.5) var(--tone-h));
+
+  --primary: oklch(0.76 calc(var(--tone-c) * 0.9) var(--tone-h));
+  --primary-hover: oklch(0.82 calc(var(--tone-c) * 0.85) var(--tone-h));
+  --primary-pressed: oklch(0.70 calc(var(--tone-c) * 0.95) var(--tone-h));
+  --primary-foreground: var(--black);
+
+  --selection: oklch(0.34 calc(var(--tone-c) * 0.5) var(--tone-h));
+}

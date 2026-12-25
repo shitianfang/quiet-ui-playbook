@@ -1,0 +1,215 @@
+/*
+ * Quiet UI Playbook — Typography & Interaction Base
+ *
+ * Small typographic and interaction details that separate polished interfaces
+ * from generic templates.
+ */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Geist Mono', Menlo, Consolas, monospace;
+
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg-page);
+  font-synthesis: none;
+  font-optical-sizing: auto;
+  font-feature-settings: 'liga' 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--color-text);
+  background: var(--color-bg-page);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--ease-enter),
+    color 140ms var(--ease-enter),
+    border-color 140ms var(--ease-enter);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* Hide focus outlines on pointer clicks while preserving keyboard navigation */
+:root[data-focus-input='pointer'] :focus-visible:not(input, textarea, [contenteditable='true']) {
+  outline: none;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+/* ── Reference Primitives ── */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--text-control);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.button-default {
+  min-height: var(--control-height);
+  padding: 8px 20px;
+}
+
+.button-sm {
+  min-height: var(--control-height-sm);
+  padding: 4px 14px;
+}
+
+.button-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.button-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+.button-primary:active:not(:disabled) {
+  background: var(--primary-pressed);
+}
+
+.button-secondary {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.button-secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-soft), var(--accent) 8%);
+}
+
+.button-outline {
+  background: var(--control);
+  color: var(--control-foreground);
+}
+.button-outline:hover:not(:disabled) {
+  background: var(--control-hover);
+}
+.button-outline:active:not(:disabled) {
+  background: var(--control-active);
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--color-text-tertiary);
+}
+.button-ghost:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--color-text);
+}
+
+.button-destructive {
+  background: var(--destructive);
+  color: var(--on-solid);
+}
+.button-destructive:hover:not(:disabled) {
+  background: var(--destructive-hover);
+}
+
+.button:disabled {
+  opacity: 0.45;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--input-height);
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--input-radius);
+  background: var(--input-background);
+  color: var(--color-text);
+  font-size: var(--text-control);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.input:focus-visible {
+  border-color: var(--focus-border);
+  box-shadow: var(--focus-halo);
+  outline: none;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--error);
+  box-shadow: 0 0 0 4px var(--error-soft);
+}
+
+.input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
